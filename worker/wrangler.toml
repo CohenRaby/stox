@@ -1,0 +1,40 @@
+# Stox API Worker — see ../DEPLOY.md for the exact steps.
+name = "stox-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# The site(s) allowed to call this Worker, comma-separated, no trailing slash.
+# Example: "https://YOUR-GITHUB-USERNAME.github.io"
+ALLOWED_ORIGIN = "https://YOUR-GITHUB-USERNAME.github.io"
+GEMINI_MODEL = "gemini-4-hydrogen"
+QUOTE_TTL_SECONDS = "45"
+MAX_SYMBOLS = "15"
+ASK_PER_MINUTE = "6"
+
+# Paid sessions and subscription status from the Stripe webhook.
+# Create it with:  npx wrangler kv namespace create STOX_KV   and paste the id below.
+[[kv_namespaces]]
+binding = "STOX_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Per-IP limit for /ask (per Cloudflare location, approximate).
+[[ratelimits]]
+name = "ASK_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 6
+  period = 60
+
+# Keeps the whole Worker under Finnhub's free tier (60 calls/min).
+[[ratelimits]]
+name = "FINNHUB_LIMITER"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 50
+  period = 60
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put FINNHUB_API_KEY
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET

@@ -1,8 +1,8 @@
 {
   "name": "Stox",
   "short_name": "Stox",
-  "description": "Stock research with AI outlooks, portfolio tracking and live quotes. Not financial advice.",
-  "start_url": "./",
+  "description": "Stock research with AI outlooks and live quotes. Not financial advice.",
+  "start_url": "./?v=20261205c",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

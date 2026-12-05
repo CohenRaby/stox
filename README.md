@@ -1,6 +1,6 @@
 # Stox
 
-A mobile-first stock research app: market dashboard, AI outlooks on 150 tickers, portfolio tracking, Ask Stox AI, and Stox Pro subscriptions. **Not financial advice.**
+A mobile-first stock research app: market dashboard, AI outlooks on 150 tickers, Ask Stox AI, and Stox Pro subscriptions. **Not financial advice.**
 
 | Path | What it is |
 | --- | --- |
@@ -8,6 +8,9 @@ A mobile-first stock research app: market dashboard, AI outlooks on 150 tickers,
 | `terms.html`, `privacy.html` | Terms of Service and Privacy Policy. |
 | `manifest.json`, `icons/` | Add to Home Screen support. |
 | `worker/` | Cloudflare Worker: `/health`, `/quotes` (Finnhub), `/ask` (Gemini), `/stripe-webhook`, `/verify`. No npm dependencies. |
+| `test/` | Mock upstreams, Worker route tests, headless browser tests. |
+| `original/` | The untouched original `stox.html` and its readme, for reference. |
+| `tools/apply-launch-patch.py` | The script that produced `index.html` from the original (provenance). |
 | `DEPLOY.md` | Step-by-step deploy guide. |
 
 ## Config (top of `index.html`)

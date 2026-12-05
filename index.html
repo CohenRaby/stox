@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#ffffff">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- stox-build: 2026-12-05c -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
@@ -291,7 +295,7 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
   background:rgba(255,255,255,.9);backdrop-filter:blur(20px) saturate(180%);
   -webkit-backdrop-filter:blur(20px) saturate(180%);
   border-top:1px solid var(--line-2);
-  display:grid;grid-template-columns:repeat(6,1fr);align-items:end;
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
 }
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted-2);padding:6px 0;transition:.2s;min-width:0}
 .nav button.on{color:var(--gold)}
@@ -299,21 +303,6 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
 /* Ask AI keeps a gold tint for emphasis but carries no box */
 .nav button.ctab{color:var(--gold)}
 .nav button.ctab .lb{font-weight:800}
-.nav .soon{
-  display:inline-block;margin-top:1px;font-size:7.5px;font-weight:800;letter-spacing:.06em;
-  text-transform:uppercase;color:#8A6A25;background:linear-gradient(135deg,#FDF8EE,#F7EDDA);
-  border:1px solid var(--gold-line);border-radius:6px;padding:1px 5px;line-height:1.3;
-}
-.coming{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 28px 40px;min-height:62vh}
-.coming.compact{padding:28px 8px 8px;min-height:0}
-.coming-ico{
-  width:72px;height:72px;border-radius:22px;
-  background:linear-gradient(135deg,#FDF8EE,#F7EDDA);border:1px solid var(--gold-line);
-  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-s);
-}
-.coming h2{font-size:22px;font-weight:800;letter-spacing:-.025em;margin:22px 0 8px;color:var(--ink)}
-.coming.compact h2{font-size:20px}
-.coming p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:280px}
 
 /* ---------- modal ---------- */
 .scrim{position:fixed;inset:0;background:rgba(28,28,30,.34);backdrop-filter:blur(3px);z-index:90;animation:fadeIn .22s}
@@ -480,124 +469,6 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
 .mtile.tap{transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
 .mtile.tap:active{transform:scale(.97)}
 .chartchip{cursor:pointer}
-
-/* ---------- portfolio ---------- */
-.pf-card{
-  margin-top:12px;border:1px solid var(--line);border-radius:22px;background:#fff;
-  box-shadow:var(--shadow-s);overflow:hidden;
-}
-.pf-card-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:13px 16px;background:var(--card);border-bottom:1px solid var(--line-2);
-  font-size:9.5px;font-weight:820;letter-spacing:.15em;color:var(--muted-2);
-}
-.pf-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px}
-.pf-card-v{font-size:27px;font-weight:810;letter-spacing:-.035em;margin-top:5px}
-.pf-card-right{text-align:right}
-.pf-card-day{font-size:14px;font-weight:790}
-.pf-card-sub{font-size:11px;color:var(--muted);margin-top:4px}
-.pf-k{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
-.pf-flag{
-  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
-  margin:0 16px 14px;width:calc(100% - 32px);
-  border:1px solid #EED9D5;background:linear-gradient(135deg,#FEF7F6,#FDF0EE);
-  border-radius:15px;padding:12px 13px;transition:.2s;
-}
-.pf-flag:active{transform:scale(.99)}
-.pf-flag-dot{width:9px;height:9px;border-radius:50%;background:#C0574C;flex:0 0 auto;box-shadow:0 0 0 3px rgba(192,87,76,.15)}
-.pf-flag-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pf-flag-txt b{font-size:12.5px;font-weight:780;color:#8E3F37}
-.pf-flag-txt i{font-size:11px;color:#A5645C;font-style:normal;line-height:1.4}
-.pf-flag-go{font-size:11px;font-weight:800;color:#8E3F37;flex:0 0 auto}
-.pf-mini{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  padding:11px 16px;border-top:1px solid var(--line-2);transition:background .2s;
-}
-.pf-mini:active{background:var(--card)}
-.pf-mini-id{flex:1;min-width:0;display:flex;flex-direction:column}
-.pf-mini-id b{font-size:13px;font-weight:780}
-.pf-mini-id i{font-size:10.5px;color:var(--muted);font-style:normal;margin-top:2px}
-.pf-mini-val{text-align:right;display:flex;flex-direction:column;flex:0 0 auto}
-.pf-mini-val b{font-size:12.5px;font-weight:750}
-.pf-mini-val i{font-size:10.5px;font-style:normal;font-weight:700;margin-top:2px}
-
-.pf-empty{padding:22px 18px;text-align:center}
-.pf-empty-t{font-size:15px;font-weight:780}
-.pf-empty-s{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:7px}
-
-/* full portfolio screen */
-.pf-sum{
-  border:1px solid var(--gold-line);border-radius:22px;padding:18px;
-  background:linear-gradient(160deg,#FFFDF9,#F8F0E1);box-shadow:var(--shadow-s);
-}
-.pf-sum-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.pf-total{font-size:34px;font-weight:820;letter-spacing:-.04em;margin-top:6px;line-height:1}
-.pf-day{font-size:12.5px;font-weight:740;margin-top:7px}
-.pf-sum-pnl{text-align:right;flex:0 0 auto}
-.pf-pnl{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.pf-pnl-pct{font-size:11.5px;font-weight:730;margin-top:3px}
-.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.pf-cell{background:rgba(255,255,255,.8);border:1px solid var(--gold-line);border-radius:13px;padding:10px 11px}
-.pf-v{font-size:13.5px;font-weight:780;margin-top:5px;letter-spacing:-.02em}
-.pf-warn{
-  margin-top:12px;border:1px solid #EED9D5;border-radius:20px;padding:15px 16px;
-  background:linear-gradient(150deg,#FEF8F7,#FCEFED);box-shadow:var(--shadow-s);
-}
-.pf-warn-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pf-warn-tag{font-size:9px;font-weight:820;letter-spacing:.14em;color:#fff;background:#C0574C;padding:5px 8px;border-radius:8px}
-.pf-warn-n{font-size:10.5px;font-weight:750;color:#8E3F37}
-.pf-warn-body{font-size:13px;font-weight:700;color:#7E3B34;margin-top:11px;line-height:1.5}
-.pf-warn-why{font-size:11.5px;color:#A5645C;margin-top:7px;line-height:1.55}
-.pf-warn .btn{width:auto;padding:11px 16px;font-size:12px}
-.pf-list-head{
-  display:flex;align-items:center;justify-content:space-between;margin:20px 2px 8px;
-  font-size:9.5px;font-weight:820;letter-spacing:.14em;color:var(--muted-2);
-}
-.pf-list-head span:last-child{letter-spacing:.08em}
-.pf-row{
-  display:flex;flex-direction:column;gap:9px;width:100%;text-align:left;
-  border:1px solid var(--line);border-radius:18px;background:#fff;
-  padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow-s);transition:.2s;
-}
-.pf-row:active{transform:scale(.995);background:var(--card)}
-.pf-row-main{display:flex;align-items:center;gap:10px}
-.pf-row-id{flex:1;min-width:0;display:flex;flex-direction:column}
-.pf-row-id b{font-size:15px;font-weight:800;letter-spacing:-.02em}
-.pf-row-id i{font-size:10.5px;color:var(--muted);font-style:normal;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-spark{width:52px;height:24px;display:block;flex:0 0 auto}
-.pf-row-val{text-align:right;display:flex;flex-direction:column;flex:0 0 auto}
-.pf-row-val b{font-size:14px;font-weight:790;letter-spacing:-.02em}
-.pf-row-val i{font-size:11px;font-style:normal;font-weight:720;margin-top:3px}
-.pf-row-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pf-row-meta,.pf-row-w{font-size:10.5px;color:var(--muted)}
-.pf-row-w{margin-left:auto}
-.pf-stance{
-  font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 8px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:var(--card);
-}
-.pf-stance.sm{font-size:9px;padding:4px 7px}
-.pf-stance.up{color:#1E7A4C;border-color:#CDE8D9;background:#F2FAF5}
-.pf-stance.down{color:#8E3F37;border-color:#EED9D5;background:#FDF2F0}
-.pf-stance.flat{color:#8A6A25;border-color:var(--gold-line);background:#FBF4E6}
-
-/* picker + form */
-.pf-count{font-size:10.5px;font-weight:750;color:var(--muted-2);flex:0 0 auto}
-.pf-picker{max-height:46vh;overflow-y:auto;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.pf-pick{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  padding:12px 13px;border-bottom:1px solid var(--line-2);transition:background .2s;
-}
-.pf-pick:last-child{border-bottom:0}
-.pf-pick:active{background:var(--card)}
-.pf-pick-id{flex:1;min-width:0;display:flex;flex-direction:column}
-.pf-pick-id b{font-size:13px;font-weight:780}
-.pf-pick-id i{font-size:10px;color:var(--muted);font-style:normal;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-pick-px{font-size:12px;font-weight:700;color:var(--ink-2);flex:0 0 auto}
-.pf-pick-ch{font-size:11.5px;font-weight:760;flex:0 0 auto;min-width:52px;text-align:right}
-.pf-held{font-size:8.5px;font-weight:820;letter-spacing:.1em;color:#8A6A25;background:var(--gold-4);padding:4px 6px;border-radius:6px;flex:0 0 auto}
-.pf-none{padding:22px 14px;text-align:center;font-size:12.5px;color:var(--muted)}
-.pf-prev-empty{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
-.pf-prev-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
 
 /* boxless AI link — no border, no fill, no shadow */
 .asklink{
@@ -967,8 +838,8 @@ var API_BASE = '';
 var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
-/* Set to true to restore the live Portfolio tab, home card, and Add-to-portfolio actions. */
-var PORTFOLIO_ENABLED = false;
+/* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
+var APP_BUILD = '2026-12-05c';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -1514,7 +1385,6 @@ function hotTickers() {
   function add(t) { if (t && !seen[t] && uniRowIndex(t) !== -1) { seen[t] = 1; out.push(t); } }
   if (typeof VIEW !== 'undefined' && VIEW && VIEW.t) add(VIEW.t);
   var i;
-  for (i = 0; i < S.positions.length; i++) add(S.positions[i].t);
   for (i = 0; i < S.watchlist.length; i++) add(S.watchlist[i]);
   for (i = 0; i < (S.compare || []).length; i++) add(S.compare[i]);
   add(S.lastTicker);
@@ -1941,19 +1811,6 @@ function loadState() {
     }
   } catch (e) { /* ignore corrupt state */ }
   if (!s.watchlist || !s.watchlist.length) s.watchlist = DEFAULT_STATE.watchlist.slice(0);
-  /* Repair the position list: addPosition never writes duplicates, but a stale or
-     hand-edited state can, and a duplicate would double-count in every total. */
-  if (!s.positions || !s.positions.length) s.positions = [];
-  else {
-    var seenPos = {}, cleanPos = [];
-    for (var pi = 0; pi < s.positions.length; pi++) {
-      var pos = s.positions[pi];
-      if (!pos || !pos.t || seenPos[pos.t]) continue;
-      seenPos[pos.t] = 1;
-      cleanPos.push(pos);
-    }
-    s.positions = cleanPos;
-  }
   if (!s.alerts) s.alerts = [];
   if (!s.chat) s.chat = [];
   if (!s.compare) s.compare = [];
@@ -1982,86 +1839,6 @@ function toggleWatch(t) {
 }
 function freeAlertLimit() { return 2; }
 function maxWatchFree() { return 5; }
-
-/* ---------------- portfolio ----------------
-   Positions are held by the user; everything else (value, P&L, weight,
-   stance) is derived from the live model so it can never drift out of sync. */
-function num(v) {
-  var n = parseFloat(String(v === undefined || v === null ? '' : v).replace(/[^0-9.\-]/g, ''));
-  return isFinite(n) ? n : NaN;
-}
-function signMoney(v) { return (v >= 0 ? '+' : '−') + money(Math.abs(v)); }
-function positionOf(t) {
-  for (var i = 0; i < S.positions.length; i++) if (S.positions[i].t === t) return S.positions[i];
-  return null;
-}
-function prevCloseOf(m) { return m.price / (1 + m.dayPct / 100); }
-
-/* How the model reads a position you already hold. The two lower tiers are the
-   bearish flags: the model is telling you to reduce or get out. */
-function holdingStance(m) {
-  if (m.score <= -0.42) return { k: 'exit', label: 'Stox says exit', tone: 'down', bearish: true,
-    text: 'Momentum, trend and sentiment are all against this position.' };
-  if (m.score <= -0.14) return { k: 'reduce', label: 'Stox says reduce', tone: 'down', bearish: true,
-    text: 'Risk/reward has deteriorated — the model would trim into strength.' };
-  if (m.score < 0.14) return { k: 'hold', label: 'No edge', tone: 'flat', bearish: false,
-    text: 'A genuinely mixed signal. No advantage in adding or cutting.' };
-  return { k: 'agree', label: 'Stox agrees', tone: 'up', bearish: false,
-    text: 'The model still rates this constructive.' };
-}
-function positionRows() {
-  var out = [], i;
-  for (i = 0; i < S.positions.length; i++) {
-    var p = S.positions[i], m = modelOf(p.t);
-    if (!m) continue;
-    var shares = num(p.shares) || 0, cost = num(p.cost) || 0;
-    var value = shares * m.price, basis = shares * cost;
-    var dayPnl = shares * (m.price - prevCloseOf(m));
-    out.push({
-      p: p, m: m, shares: shares, cost: cost, value: value, basis: basis,
-      pnl: value - basis, pnlPct: basis > 0 ? (value - basis) / basis * 100 : 0,
-      dayPnl: dayPnl, dayPct: m.dayPct, weight: 0, stance: holdingStance(m)
-    });
-  }
-  var tot = 0;
-  for (i = 0; i < out.length; i++) tot += out[i].value;
-  for (i = 0; i < out.length; i++) out[i].weight = tot > 0 ? out[i].value / tot * 100 : 0;
-  return out;
-}
-function portfolioTotals(rows) {
-  rows = rows || positionRows();
-  var value = 0, basis = 0, day = 0;
-  for (var i = 0; i < rows.length; i++) { value += rows[i].value; basis += rows[i].basis; day += rows[i].dayPnl; }
-  var prev = value - day;
-  return {
-    value: value, basis: basis, pnl: value - basis,
-    pnlPct: basis > 0 ? (value - basis) / basis * 100 : 0,
-    day: day, dayPct: prev > 0 ? day / prev * 100 : 0,
-    count: rows.length, prev: prev
-  };
-}
-/* Every holding the model has turned bearish on, worst score first. */
-function bearishHoldings(rows) {
-  rows = rows || positionRows();
-  var out = [];
-  for (var i = 0; i < rows.length; i++) if (rows[i].stance.bearish) out.push(rows[i]);
-  out.sort(function (a, b) { return a.m.score - b.m.score; });
-  return out;
-}
-function addPosition(t, shares, cost) {
-  if (!modelOf(t)) return false;
-  var held = positionOf(t);
-  if (held) { held.shares = shares; held.cost = cost; }
-  else S.positions.push({ t: t, shares: shares, cost: cost, at: todayKey() });
-  save();
-  return true;
-}
-function removePosition(t) {
-  for (var i = 0; i < S.positions.length; i++) {
-    if (S.positions[i].t === t) { S.positions.splice(i, 1); save(); return true; }
-  }
-  return false;
-}
 
 /* ---------------- charting ---------------- */
 function drawLine(canvas, series, opts) {
@@ -2415,9 +2192,6 @@ function viewHome() {
   /* ---- top of the dashboard: the best forward pick + today's leaders ---- */
   h += topBoardHTML();
 
-  /* ---- what you own, and how the model reads it ---- */
-  h += portfolioCardHTML();
-
   /* market today */
   h += '<div class="sec-head"><h2>Market Today</h2><span class="link">' + new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · close</span></div>';
   h += '<div class="grid2">';
@@ -2483,277 +2257,6 @@ function viewHome() {
   h += disclaimer();
   h += '</div>';
   return h;
-}
-
-/* ============================================================
-   PORTFOLIO — holdings, P&L, and the Stox score comparison
-   ============================================================ */
-var PF = { t: '', q: '' };
-
-function stanceChip(st, small) {
-  return '<span class="pf-stance ' + st.tone + (small ? ' sm' : '') + '">' + esc(st.label) + '</span>';
-}
-
-function pfWarnHTML(bear) {
-  if (!bear.length) return '';
-  var worst = bear[0];
-  var names = bear.map(function (r) { return r.m.t; });
-  return '<div class="pf-warn">' +
-    '<div class="pf-warn-top"><span class="pf-warn-tag">STOX HAS TURNED BEARISH</span>' +
-    '<span class="pf-warn-n">' + bear.length + ' holding' + (bear.length === 1 ? '' : 's') + '</span></div>' +
-    '<div class="pf-warn-body">' + esc(names.join(', ')) + ' — the model now rates ' +
-    (bear.length === 1 ? 'this position' : 'these positions') + ' a ' +
-    esc(worst.stance.k === 'exit' ? 'sell' : 'reduce') + '.</div>' +
-    '<div class="pf-warn-why">' + esc(worst.stance.text) + ' ' +
-    '<span class="num">' + esc(worst.m.t) + ' signal: ' + esc(worst.m.signal) + '</span></div>' +
-    '<button class="btn btn-ghost sm mt" onclick="openStock(\'' + esc(worst.m.t) + '\')">Review ' + esc(worst.m.t) + '</button>' +
-    '</div>';
-}
-
-function pfEmptyHTML(compact) {
-  if (compact) {
-    return '<div class="pf-empty"><div class="pf-empty-t">Track what you own</div>' +
-      '<div class="pf-empty-s">Add your holdings and Stox will value them live, show your P&L, and flag any position the model has turned bearish on.</div>' +
-      '<button class="btn btn-gold mt" onclick="openAddHoldingSheet()">+ Add your first holding</button></div>';
-  }
-  return '<div class="pf-empty"><div class="pf-empty-t">No holdings yet</div>' +
-    '<div class="pf-empty-s">Enter what you own — ticker, shares and average cost — and Stox does the rest: live valuation, P&L, portfolio weight, and a score comparison against the model.</div>' +
-    '<button class="btn btn-gold mt" onclick="openAddHoldingSheet()">+ Add your first holding</button></div>';
-}
-
-function pfSummaryHTML(tot) {
-  return '<div class="pf-sum">' +
-    '<div class="pf-sum-top">' +
-    '<div><div class="pf-k">Portfolio value</div>' +
-    '<div class="pf-total num">' + money(tot.value) + '</div>' +
-    '<div class="pf-day ' + deltaClass(tot.day) + '">' + signMoney(tot.day) + ' · ' + pct(tot.dayPct) + ' today</div></div>' +
-    '<div class="pf-sum-pnl"><div class="pf-k">Total P&L</div>' +
-    '<div class="pf-pnl ' + deltaClass(tot.pnl) + '">' + signMoney(tot.pnl) + '</div>' +
-    '<div class="pf-pnl-pct ' + deltaClass(tot.pnl) + '">' + pct(tot.pnlPct) + '</div></div>' +
-    '</div>' +
-    '<div class="pf-grid">' +
-    '<div class="pf-cell"><div class="pf-k">Cost basis</div><div class="pf-v num">' + money(tot.basis) + '</div></div>' +
-    '<div class="pf-cell"><div class="pf-k">Today</div><div class="pf-v num ' + deltaClass(tot.day) + '">' + signMoney(tot.day) + '</div></div>' +
-    '<div class="pf-cell"><div class="pf-k">Holdings</div><div class="pf-v num">' + tot.count + '</div></div>' +
-    '</div></div>';
-}
-
-function pfRowHTML(r) {
-  var st = r.stance;
-  return '<button class="pf-row" data-open-stock="' + esc(r.m.t) + '" onclick="openPositionSheet(\'' + esc(r.m.t) + '\')" role="button">' +
-    '<span class="pf-row-main">' +
-    '<span class="pf-row-id"><b>' + esc(r.m.t) + '</b><i>' + esc(r.m.n) + '</i></span>' +
-    '<canvas class="pf-spark" data-spark="' + esc(r.m.t) + '" data-pos="' + (r.dayPct >= 0 ? '1' : '0') + '"></canvas>' +
-    '<span class="pf-row-val"><b class="num">' + money(r.value) + '</b>' +
-    '<i class="num ' + deltaClass(r.pnl) + '">' + signMoney(r.pnl) + ' · ' + pct(r.pnlPct) + '</i></span>' +
-    '</span>' +
-    '<span class="pf-row-sub">' +
-    '<span class="pf-row-meta">' + r.shares + ' sh · avg ' + money(r.cost) + ' · ' + money(r.m.price) + '</span>' +
-    '<span class="pf-row-w">' + r.weight.toFixed(1) + '% of portfolio</span>' +
-    stanceChip(st, true) +
-    '</span>' +
-    '</button>';
-}
-
-/* The live body of the portfolio screen. */
-function portfolioBodyHTML(rows, tot, bear) {
-  rows = rows || positionRows();
-  tot = tot || portfolioTotals(rows);
-  bear = bear || bearishHoldings(rows);
-  if (!rows.length) return pfEmptyHTML(false);
-  var sorted = rows.slice(0).sort(function (a, b) { return b.value - a.value; });
-  var h = pfSummaryHTML(tot);
-  h += pfWarnHTML(bear);
-  h += '<div class="pf-list-head"><span>HOLDINGS</span><span>VALUE · P&L · STOX VIEW</span></div>';
-  for (var i = 0; i < sorted.length; i++) h += pfRowHTML(sorted[i]);
-  h += '<div class="disc" style="text-align:center">Values update live with the ' + (quotesLive() ? 'live quote feed (may be delayed)' : 'simulated tape') + '. P&L excludes fees, dividends and taxes. Not financial advice.</div>';
-  return h;
-}
-
-function portfolioComingSoonHTML(compact) {
-  return '<div class="coming' + (compact ? ' compact' : '') + '">' +
-    '<div class="coming-ico" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none">' +
-    '<circle cx="12" cy="12" r="8.2" stroke="#B98E43" stroke-width="1.7"/>' +
-    '<path d="M12 3.8V12h8.2" stroke="#B98E43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '</svg></div>' +
-    '<h2>Portfolio — Coming Soon</h2>' +
-    '<p>We\'re building this. Check back soon!</p></div>';
-}
-function portfolioComingSoonSheet() {
-  return portfolioComingSoonHTML(true) +
-    '<button class="btn btn-gold mt" onclick="closeSheet()">OK</button>';
-}
-function viewPortfolio() {
-  if (!PORTFOLIO_ENABLED) {
-    return '<div class="screen" id="pfView">' + portfolioComingSoonHTML() + '</div>';
-  }
-  var rows = positionRows();
-  var h = '<div class="screen" id="pfView">';
-  h += '<div class="sec-head" style="margin-top:14px"><h2>Your Portfolio</h2>' +
-    '<span class="link" onclick="openAddHoldingSheet()">+ Add holding</span></div>';
-  h += '<div id="pfBody" data-live-pf="1">' + portfolioBodyHTML(rows) + '</div>';
-  h += '</div>';
-  return h;
-}
-
-/* The Home section — compact totals, the bearish flag, and the top names. */
-function portfolioCardBodyHTML() {
-  var rows = positionRows();
-  var tot = portfolioTotals(rows);
-  var bear = bearishHoldings(rows);
-  if (!rows.length) return pfEmptyHTML(true);
-  var sorted = rows.slice(0).sort(function (a, b) { return b.value - a.value; }).slice(0, 3);
-  var h = '<div class="pf-card-top">' +
-    '<div><div class="pf-k">Value</div><div class="pf-card-v num">' + money(tot.value) + '</div></div>' +
-    '<div class="pf-card-right">' +
-    '<div class="pf-card-day ' + deltaClass(tot.day) + '">' + signMoney(tot.day) + ' · ' + pct(tot.dayPct) + '</div>' +
-    '<div class="pf-card-sub">' + pct(tot.pnlPct) + ' all time · ' + tot.count + ' holding' + (tot.count === 1 ? '' : 's') + '</div>' +
-    '</div></div>';
-  if (bear.length) {
-    var names = bear.map(function (r) { return r.m.t; });
-    h += '<button class="pf-flag" onclick="go(\'portfolio\')">' +
-      '<span class="pf-flag-dot"></span>' +
-      '<span class="pf-flag-txt"><b>Stox has turned bearish on ' + bear.length + '</b>' +
-      '<i>' + esc(names.join(', ')) + ' — review before you add</i></span>' +
-      '<span class="pf-flag-go">Review</span></button>';
-  }
-  for (var i = 0; i < sorted.length; i++) {
-    var r = sorted[i];
-    h += '<button class="pf-mini" data-open-stock="' + esc(r.m.t) + '" onclick="openPositionSheet(\'' + esc(r.m.t) + '\')">' +
-      '<span class="pf-mini-id"><b>' + esc(r.m.t) + '</b><i>' + r.shares + ' sh · ' + money(r.m.price) + '</i></span>' +
-      '<span class="pf-mini-val"><b class="num">' + money(r.value) + '</b>' +
-      '<i class="num ' + deltaClass(r.pnl) + '">' + signMoney(r.pnl) + ' · ' + pct(r.pnlPct) + '</i></span>' +
-      stanceChip(r.stance, true) + '</button>';
-  }
-  return h;
-}
-function portfolioCardHTML() {
-  if (!PORTFOLIO_ENABLED) return '';
-  return '<div class="pf-card">' +
-    '<div class="pf-card-head"><span>YOUR PORTFOLIO</span>' +
-    '<span class="link" onclick="go(\'portfolio\')">View all</span></div>' +
-    '<div id="pfCard" data-live-pfcard="1">' + portfolioCardBodyHTML() + '</div>' +
-    '</div>';
-}
-
-/* ---------- add / edit holdings ---------- */
-function holdingPickerList(q) {
-  var query = String(q || '').trim().toUpperCase();
-  var out = [];
-  for (var i = 0; i < UNIVERSE.length && out.length < 40; i++) {
-    var m = modelOf(UNIVERSE[i][0]);
-    if (!m) continue;
-    if (query && m.t.indexOf(query) === -1 && m.n.toUpperCase().indexOf(query) === -1) continue;
-    out.push(m);
-  }
-  if (!out.length) return '<div class="pf-none">No stocks match that search.</div>';
-  return out.map(function (m) {
-    return '<button class="pf-pick" onclick="openPositionSheet(\'' + esc(m.t) + '\')">' +
-      '<span class="pf-pick-id"><b>' + esc(m.t) + '</b><i>' + esc(m.n) + '</i></span>' +
-      '<span class="pf-pick-px num">' + money(m.price) + '</span>' +
-      '<span class="pf-pick-ch ' + deltaClass(m.dayPct) + '">' + deltaStr(m.dayPct) + '</span>' +
-      (positionOf(m.t) ? '<span class="pf-held">HELD</span>' : '') +
-      '</button>';
-  }).join('');
-}
-function filterHoldingPicker(q) {
-  PF.q = q || '';
-  var box = document.getElementById('pfPicker');
-  if (box) box.innerHTML = holdingPickerList(PF.q);
-}
-function openAddHoldingSheet() {
-  if (!PORTFOLIO_ENABLED) { openSheet(portfolioComingSoonSheet()); return; }
-  PF.q = '';
-  var html = '<h3>Add a holding</h3><p class="sub">Pick a stock, then enter the shares and average cost. Everything else is calculated for you.</p>' +
-    '<div class="search" style="margin-top:14px"><input id="pfq" placeholder="Search 150 stocks…" autocomplete="off" oninput="filterHoldingPicker(this.value)">' +
-    '<span class="pf-count" id="pfCount">' + S.positions.length + ' held</span></div>' +
-    '<div class="pf-picker" id="pfPicker">' + holdingPickerList('') + '</div>' +
-    '<button class="btn btn-ghost mt" onclick="closeSheet()">Cancel</button>';
-  openSheet(html);
-  var el = document.getElementById('pfq');
-  if (el && el.focus) el.focus();
-}
-
-function pfPreviewHTML(m, shares, cost) {
-  if (!(shares > 0)) {
-    return '<div class="eyebrow">Position preview</div>' +
-      '<div class="pf-prev-empty">Enter how many shares you own to see the position value, your P&L and the Stox view.</div>';
-  }
-  var value = shares * m.price, basis = shares * cost;
-  var pnl = value - basis, pnlPct = basis > 0 ? pnl / basis * 100 : 0;
-  var day = shares * (m.price - prevCloseOf(m));
-  var st = holdingStance(m);
-  function line(k, v) { return '<div class="between" style="margin-top:7px;font-size:12.5px"><span style="color:var(--muted)">' + k + '</span><span class="num" style="font-weight:700">' + v + '</span></div>'; }
-  return '<div class="eyebrow">Position preview</div>' +
-    line('Position value', money(value)) +
-    line('Cost basis', money(basis)) +
-    line('Unrealised P&L', '<span class="' + deltaClass(pnl) + '">' + signMoney(pnl) + ' · ' + pct(pnlPct) + '</span>') +
-    line('Today', '<span class="' + deltaClass(day) + '">' + signMoney(day) + '</span>') +
-    line('Stox view', stanceChip(st, true)) +
-    '<div class="pf-prev-note">' + esc(st.text) + '</div>';
-}
-function pfPreview() {
-  var m = modelOf(PF.t);
-  var box = document.getElementById('pfPrev');
-  if (!m || !box) return;
-  var sEl = document.getElementById('pfShares'), cEl = document.getElementById('pfCost');
-  box.innerHTML = pfPreviewHTML(m, num(sEl ? sEl.value : ''), num(cEl ? cEl.value : ''));
-}
-function pfUsePrice() {
-  var m = modelOf(PF.t), cEl = document.getElementById('pfCost');
-  if (!m || !cEl) return;
-  cEl.value = m.price;
-  pfPreview();
-}
-function pfUseStop() {
-  var m = modelOf(PF.t), cEl = document.getElementById('pfCost');
-  if (!m || !cEl) return;
-  cEl.value = m.stop;
-  pfPreview();
-}
-function openPositionSheet(t) {
-  if (!PORTFOLIO_ENABLED) { openSheet(portfolioComingSoonSheet()); return; }
-  var m = modelOf(t);
-  if (!m) return;
-  PF.t = t;
-  var held = positionOf(t);
-  var shares = held ? held.shares : '';
-  var cost = held ? held.cost : m.price;
-  var html = '<h3>' + (held ? 'Edit holding' : 'Add to portfolio') + '</h3>' +
-    '<p class="sub">' + esc(m.n) + ' · ' + money(m.price) + ' · ' + deltaStr(m.dayPct) + ' today · ' + esc(m.sector) + '</p>' +
-    '<div class="field-row" style="margin-top:14px">' +
-    '<div class="field"><label>Shares</label><input id="pfShares" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + esc(shares) + '" oninput="pfPreview()"></div>' +
-    '<div class="field"><label>Avg cost / share</label><input id="pfCost" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" value="' + esc(cost) + '" oninput="pfPreview()"></div>' +
-    '</div>' +
-    '<div class="chipset">' +
-    '<button class="chip" onclick="pfUsePrice()">Use price ' + money(m.price) + '</button>' +
-    '<button class="chip" onclick="pfUseStop()">Use AI stop ' + money(m.stop) + '</button>' +
-    '</div>' +
-    '<div class="card mt" id="pfPrev" style="background:var(--card)">' + pfPreviewHTML(m, num(shares), num(cost)) + '</div>' +
-    '<button class="btn btn-gold mt" onclick="savePosition(\'' + esc(m.t) + '\')">' + (held ? 'Save changes' : 'Add holding') + '</button>' +
-    (held ? '<button class="btn btn-ghost mt" onclick="removePositionUI(\'' + esc(m.t) + '\')">Remove holding</button>' : '') +
-    '<button class="btn btn-ghost mt" onclick="closeSheet()">Cancel</button>';
-  openSheet(html);
-}
-function savePosition(t) {
-  var m = modelOf(t);
-  if (!m) return;
-  var sEl = document.getElementById('pfShares'), cEl = document.getElementById('pfCost');
-  var shares = num(sEl ? sEl.value : '');
-  var cost = num(cEl ? cEl.value : '');
-  if (!(shares > 0)) { toast('Enter how many shares you own', false); return; }
-  if (!(cost >= 0)) { toast('Enter your average cost per share', false); return; }
-  var held = !!positionOf(t);
-  addPosition(t, shares, cost);
-  closeSheet();
-  toast((held ? 'Updated ' : 'Added ') + t + ' · ' + shares + ' sh', true);
-  render();
-}
-function removePositionUI(t) {
-  if (!removePosition(t)) return;
-  closeSheet();
-  toast(t + ' removed from your portfolio', true);
-  render();
 }
 
 /* ============================================================
@@ -3244,8 +2747,6 @@ function viewStock(t) {
   /* actions */
   h += '<div class="row mt2" style="gap:10px">' +
     '<button class="btn btn-gold" onclick="openChatAbout(\'' + esc(m.t) + '\')">Ask Stox AI</button>' +
-    (PORTFOLIO_ENABLED ? ('<button class="btn ' + (positionOf(m.t) ? 'btn-ghost' : 'btn-gold outline') + '" style="width:auto;padding:15px 18px" onclick="openPositionSheet(\'' + esc(m.t) + '\')" aria-label="' + (positionOf(m.t) ? 'Edit holding' : 'Add to portfolio') + '">' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="1.9" stroke-linecap="round"/></svg></button>') : '') +
     '<button class="btn btn-ghost" style="width:auto;padding:15px 18px" onclick="compareWith(\'' + esc(m.t) + '\')" aria-label="Compare">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="#B98E43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#C6A15B" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
     '<button class="btn btn-ghost" style="width:auto;padding:15px 18px" onclick="openAlertSheet(\'' + esc(m.t) + '\')" aria-label="New alert">' +
@@ -3889,13 +3390,7 @@ function viewBrief(t) {
   h += '<div id="planSlot" data-live-plan="' + esc(m.t) + '">' + tradePlan(m) + '</div>';
 
   /* actions — one boxed primary, then plain links beneath it */
-  var heldPos = positionOf(m.t);
   h += '<button class="btn ' + (starred ? 'btn-ghost' : 'btn-gold') + ' mt2" onclick="toggleWatchUI(\'' + esc(m.t) + '\')">' + (starred ? '★ In watchlist' : '+ Watchlist') + '</button>';
-  if (PORTFOLIO_ENABLED) {
-    h += '<button class="asklink" onclick="openPositionSheet(\'' + esc(m.t) + '\')">' +
-      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="2" stroke-linecap="round"/></svg>' +
-      (heldPos ? 'Edit holding (' + heldPos.shares + ' sh)' : 'Add to portfolio') + '</button>';
-  }
   h += '<button class="asklink" onclick="openChatAbout(\'' + esc(m.t) + '\')">' +
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H10l-4.2 3.4V15H7.5A2.5 2.5 0 015 12.5v-6z" stroke="#B98E43" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 9.4h5.6M9.2 12h3.2" stroke="#C6A15B" stroke-width="1.7" stroke-linecap="round"/></svg>' +
     'Ask Stox AI</button>';
@@ -4441,30 +3936,6 @@ function stoxAnswer(question) {
     return { text: txt9, sources: sources, models: [] };
   }
 
-  /* --- the user's own portfolio --- */
-  if (t(/my portfolio|my holdings|my positions|how am i doing|my stocks|am i (up|down)|my p&l|profit on my/)) {
-    if (!PORTFOLIO_ENABLED) {
-      return { text: '**Portfolio — Coming Soon**\n\nWe\'re building this. Check back soon!', sources: ['Coming soon'], models: [] };
-    }
-    var rows = positionRows();
-    if (!rows.length) {
-      return { text: 'You are not tracking any holdings yet, so there is nothing to analyse.\n\nAdd them on the **Portfolio** tab — ticker, share count and average cost. Once they are in, I can tell you what is working, what the model has turned against, and where your risk is concentrated.', sources: ['Portfolio (empty)'], models: [] };
-    }
-    var tot = portfolioTotals(rows);
-    var bad = bearishHoldings();
-    var bestRow = rows.slice().sort(function (a, b) { return b.pnlPct - a.pnlPct; })[0];
-    var worstRow = rows.slice().sort(function (a, b) { return a.pnlPct - b.pnlPct; })[0];
-    var txtP = '**Your portfolio:** ' + money(tot.value) + ' across ' + tot.count + ' holding' + (tot.count === 1 ? '' : 's') + '.\n\n' +
-      '• Cost basis ' + money(tot.basis) + ' → unrealised P&L **' + signMoney(tot.pnl) + '** (' + (tot.pnlPct >= 0 ? '+' : '') + tot.pnlPct.toFixed(1) + '%)\n' +
-      '• Today ' + signMoney(tot.day) + ' (' + (tot.dayPct >= 0 ? '+' : '') + tot.dayPct.toFixed(2) + '%)\n' +
-      '• Best position: **' + bestRow.t + '** at ' + (bestRow.pnlPct >= 0 ? '+' : '') + bestRow.pnlPct.toFixed(1) + '%\n' +
-      '• Weakest position: **' + worstRow.t + '** at ' + (worstRow.pnlPct >= 0 ? '+' : '') + worstRow.pnlPct.toFixed(1) + '%\n\n' +
-      (bad.length
-        ? '**The model has turned against ' + bad.length + ' of them:** ' + bad.map(function (r) { return r.t + ' (' + r.stance.label + ')'; }).join(', ') + '. Those are the ones I would review first — not because they are down, but because the forward read is negative.'
-        : '**No holding has a bearish Stox read right now** — every position is either constructive or genuinely mixed. That is a healthy spot to be in.');
-    return { text: txtP, sources: ['Live positions', 'Cost basis', 'Stox composite score'], models: [] };
-  }
-
   /* --- watchlist --- */
   if (t(/my watchlist|my watch list|i'?m watching|i am watching|on my list/)) {
     var wl = watchlistModels();
@@ -4517,17 +3988,10 @@ function stoxAnswer(question) {
   /* --- allocation / where to put money --- */
   if (t(/where should i (put|invest)|what should i invest|allocate|allocation|diversif|long term|retire|portfolio mix/)) {
     var lead = screenModels('score');
-    var pfNote = '';
-    if (PORTFOLIO_ENABLED && S.positions.length) {
-      var tv = portfolioTotals();
-      var topW = positionRows().slice().sort(function (a, b) { return b.weight - a.weight; })[0];
-      if (topW) pfNote = 'In your own portfolio, **' + topW.t + '** is ' + topW.weight.toFixed(0) + '% of ' + money(tv.value) + ', so concentration is the first thing to check before adding anything new.\n\n';
-    }
     var txtA = 'I will not tell you where to put your money — that is financial advice and this is a research tool. What I can do is show you what the model ranks highest and flag the risk in chasing it.\n\n' +
-      pfNote +
       '**Highest Stox scores right now:**\n' + screenLines(lead.list, 5) +
-      '\nA ranking is not a portfolio. The names at the top tend to share the same drivers, so holding several of them concentrates rather than diversifies your risk. Position size and correlation matter more than picking the top name.';
-    return { text: txtA, sources: ['Composite ranking', 'Portfolio weights'], models: [] };
+      '\nA ranking is not a recommendation to hold every name on it. The names at the top tend to share the same drivers, so following several of them concentrates rather than diversifies risk. Position size and correlation matter more than picking the top name.';
+    return { text: txtA, sources: ['Composite ranking'], models: [] };
   }
 
   /* --- open-ended screening when no specific ticker was named --- */
@@ -4587,7 +4051,6 @@ function viewChat(pending) {
 
   h += '<div class="qset mt">';
   var qs = ['What is in my watchlist?', 'Which stocks are cheapest on valuation?', 'What sectors are working?', 'What are the biggest risks with NVDA?', 'Why is Tesla moving today?'];
-  if (PORTFOLIO_ENABLED) qs.unshift('How is my portfolio doing?');
   for (var i = 0; i < qs.length; i++) {
     h += '<button class="chip" onclick="askQuick(\'' + esc(qs[i].replace(/'/g, '')) + '\')">' + esc(qs[i]) + '</button>';
   }
@@ -5474,7 +4937,6 @@ function render() {
   else if (VIEW.v === 'index') html = viewIndex(VIEW.t);
   else if (VIEW.v === 'compare') html = viewCompare();
   else if (VIEW.v === 'brief') html = viewBrief(VIEW.t);
-  else if (VIEW.v === 'portfolio') html = viewPortfolio();
   else if (VIEW.v === 'chat') html = viewChat(PENDING);
   else if (VIEW.v === 'watch') html = viewWatch();
   else if (VIEW.v === 'alerts') html = viewAlerts();
@@ -5507,21 +4969,18 @@ function renderTopbar() {
 function renderNav() {
   function tab(v, label, icon) {
     var on = VIEW.v === v || (v === 'home' && (VIEW.v === 'stock' || VIEW.v === 'brief'));
-    var soon = (v === 'portfolio' && !PORTFOLIO_ENABLED) ? '<span class="soon">Soon</span>' : '';
     return '<button class="' + (on ? 'on' : '') + '" onclick="go(\'' + v + '\')">' +
       '<svg width="21" height="21" viewBox="0 0 24 24" fill="none">' + icon + '</svg>' +
-      '<span class="lb">' + label + '</span>' + soon + '</button>';
+      '<span class="lb">' + label + '</span></button>';
   }
   var homeIcon = '<path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>';
   var watchIcon = '<path d="M12 4l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 16.8 7 19.4l1.1-5.6L4 9.9l5.6-.7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>';
   var alertIcon2 = '<path d="M6 10a6 6 0 1112 0c0 4.5 1.6 5.6 1.6 5.6H4.4S6 14.5 6 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 004 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>';
   /* a crown, not another star — the watchlist tab already uses a star */
   var proIcon = '<path d="M4.6 18.4L3 8.9l5.2 3.5L12 5.2l3.8 7.2L21 8.9l-1.6 9.5H4.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.6 21h14.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>';
-  var pfIcon = '<circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.8V12h8.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
   var chatIcon = '<path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H10l-4.2 3.4V15H7.5A2.5 2.5 0 015 12.5v-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 9.4h5.6M9.2 12h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>';
   return '<div class="nav">' +
     tab('home', 'Home', homeIcon) +
-    tab('portfolio', 'Portfolio', pfIcon) +
     tab('watch', 'Watchlist', watchIcon) +
     '<button class="ctab ' + (VIEW.v === 'chat' ? 'on' : '') + '" onclick="go(\'chat\')">' +
     '<svg width="21" height="21" viewBox="0 0 24 24" fill="none">' + chatIcon + '</svg>' +
@@ -5535,6 +4994,7 @@ function renderNav() {
    INTERACTIONS
    ============================================================ */
 function go(v, t) {
+  if (v === 'portfolio') { v = 'home'; t = ''; }
   VIEW = { v: v, t: t || '' };
   if (v === 'stock' && t) { S.lastTicker = t; markViewed(t); }
   save();
@@ -5747,20 +5207,12 @@ function aiSnapshot(m) {
     scenarioProbabilities: { bull: m.pBull, base: m.pBase, bear: m.pBear },
     tradePlan: { entry: [aiRound(m.entryLo), aiRound(m.entryHi)], stop: aiRound(m.stop), target: aiRound(m.target), riskReward: aiRound(m.rr) },
     headline: m.news, catalyst: m.catalyst, structuralRisk: m.risk,
-    stoxStance: holdingStance(m).label
+    outlook: m.outlook
   };
 }
 function aiContext(question) {
   var named = findModels(question).slice(0, 4).map(function (m) { return aiSnapshot(m); });
   var sent = marketSentiment();
-  var pf = [];
-  if (PORTFOLIO_ENABLED) {
-    for (var i = 0; i < S.positions.length; i++) {
-      var mm = modelOf(S.positions[i].t);
-      if (mm) pf.push({ ticker: mm.t, shares: S.positions[i].shares, avgCost: S.positions[i].cost,
-        price: aiRound(mm.price), stance: holdingStance(mm).label, dayPct: aiRound(mm.dayPct) });
-    }
-  }
   var tops = [];
   for (var j = 0; j < UNIVERSE.length; j++) { var mo = modelOf(UNIVERSE[j][0]); if (mo) tops.push(mo); }
   tops.sort(function (a, b) { return b.score - a.score; });
@@ -5770,7 +5222,6 @@ function aiContext(question) {
     market: { sentiment: sent.label, sentimentScore: sent.score, advancers: sent.advancers, tracked: sent.total, breadthPct: Math.round(sent.breadth * 100) },
     indices: INDICES.map(function (x) { return { name: x.n || x.sym, level: aiRound(x.p, 0), changePct: aiRound(x.c, 2) }; }),
     namedStocks: named,
-    portfolio: pf,
     watchlist: S.watchlist.slice(0, 20),
     leaders: tops.slice(0, 10).map(function (m) { return { ticker: m.t, score: aiRound(m.score), outlook: m.outlook, dayPct: aiRound(m.dayPct) }; }),
     plan: { tier: isPro() ? 'pro' : 'free', trialActive: trialActive() }
@@ -5994,14 +5445,6 @@ function updateLivePill() {
 function applyLiveUpdates() {
   updateLivePill();
   var sent = marketSentiment();
-
-  /* the portfolio revalues with every tick — both the full screen and the home card */
-  if (PORTFOLIO_ENABLED) {
-    var pfBody = document.getElementById('pfBody');
-    if (pfBody && pfBody.innerHTML !== undefined) pfBody.innerHTML = portfolioBodyHTML();
-    var pfCard = document.getElementById('pfCard');
-    if (pfCard && pfCard.innerHTML !== undefined) pfCard.innerHTML = portfolioCardBodyHTML();
-  }
 
   /* top of the dashboard: the hero pick keeps its identity, its numbers refresh */
   var hero = document.getElementById('heroBoard');

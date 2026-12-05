@@ -299,6 +299,21 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
 /* Ask AI keeps a gold tint for emphasis but carries no box */
 .nav button.ctab{color:var(--gold)}
 .nav button.ctab .lb{font-weight:800}
+.nav .soon{
+  display:inline-block;margin-top:1px;font-size:7.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:#8A6A25;background:linear-gradient(135deg,#FDF8EE,#F7EDDA);
+  border:1px solid var(--gold-line);border-radius:6px;padding:1px 5px;line-height:1.3;
+}
+.coming{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 28px 40px;min-height:62vh}
+.coming.compact{padding:28px 8px 8px;min-height:0}
+.coming-ico{
+  width:72px;height:72px;border-radius:22px;
+  background:linear-gradient(135deg,#FDF8EE,#F7EDDA);border:1px solid var(--gold-line);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-s);
+}
+.coming h2{font-size:22px;font-weight:800;letter-spacing:-.025em;margin:22px 0 8px;color:var(--ink)}
+.coming.compact h2{font-size:20px}
+.coming p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:280px}
 
 /* ---------- modal ---------- */
 .scrim{position:fixed;inset:0;background:rgba(28,28,30,.34);backdrop-filter:blur(3px);z-index:90;animation:fadeIn .22s}
@@ -952,6 +967,8 @@ var API_BASE = '';
 var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
+/* Set to true to restore the live Portfolio tab, home card, and Add-to-portfolio actions. */
+var PORTFOLIO_ENABLED = false;
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -2553,7 +2570,23 @@ function portfolioBodyHTML(rows, tot, bear) {
   return h;
 }
 
+function portfolioComingSoonHTML(compact) {
+  return '<div class="coming' + (compact ? ' compact' : '') + '">' +
+    '<div class="coming-ico" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none">' +
+    '<circle cx="12" cy="12" r="8.2" stroke="#B98E43" stroke-width="1.7"/>' +
+    '<path d="M12 3.8V12h8.2" stroke="#B98E43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg></div>' +
+    '<h2>Portfolio — Coming Soon</h2>' +
+    '<p>We\'re building this. Check back soon!</p></div>';
+}
+function portfolioComingSoonSheet() {
+  return portfolioComingSoonHTML(true) +
+    '<button class="btn btn-gold mt" onclick="closeSheet()">OK</button>';
+}
 function viewPortfolio() {
+  if (!PORTFOLIO_ENABLED) {
+    return '<div class="screen" id="pfView">' + portfolioComingSoonHTML() + '</div>';
+  }
   var rows = positionRows();
   var h = '<div class="screen" id="pfView">';
   h += '<div class="sec-head" style="margin-top:14px"><h2>Your Portfolio</h2>' +
@@ -2595,6 +2628,7 @@ function portfolioCardBodyHTML() {
   return h;
 }
 function portfolioCardHTML() {
+  if (!PORTFOLIO_ENABLED) return '';
   return '<div class="pf-card">' +
     '<div class="pf-card-head"><span>YOUR PORTFOLIO</span>' +
     '<span class="link" onclick="go(\'portfolio\')">View all</span></div>' +
@@ -2628,6 +2662,7 @@ function filterHoldingPicker(q) {
   if (box) box.innerHTML = holdingPickerList(PF.q);
 }
 function openAddHoldingSheet() {
+  if (!PORTFOLIO_ENABLED) { openSheet(portfolioComingSoonSheet()); return; }
   PF.q = '';
   var html = '<h3>Add a holding</h3><p class="sub">Pick a stock, then enter the shares and average cost. Everything else is calculated for you.</p>' +
     '<div class="search" style="margin-top:14px"><input id="pfq" placeholder="Search 150 stocks…" autocomplete="off" oninput="filterHoldingPicker(this.value)">' +
@@ -2677,6 +2712,7 @@ function pfUseStop() {
   pfPreview();
 }
 function openPositionSheet(t) {
+  if (!PORTFOLIO_ENABLED) { openSheet(portfolioComingSoonSheet()); return; }
   var m = modelOf(t);
   if (!m) return;
   PF.t = t;
@@ -3208,8 +3244,8 @@ function viewStock(t) {
   /* actions */
   h += '<div class="row mt2" style="gap:10px">' +
     '<button class="btn btn-gold" onclick="openChatAbout(\'' + esc(m.t) + '\')">Ask Stox AI</button>' +
-    '<button class="btn ' + (positionOf(m.t) ? 'btn-ghost' : 'btn-gold outline') + '" style="width:auto;padding:15px 18px" onclick="openPositionSheet(\'' + esc(m.t) + '\')" aria-label="' + (positionOf(m.t) ? 'Edit holding' : 'Add to portfolio') + '">' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="1.9" stroke-linecap="round"/></svg></button>' +
+    (PORTFOLIO_ENABLED ? ('<button class="btn ' + (positionOf(m.t) ? 'btn-ghost' : 'btn-gold outline') + '" style="width:auto;padding:15px 18px" onclick="openPositionSheet(\'' + esc(m.t) + '\')" aria-label="' + (positionOf(m.t) ? 'Edit holding' : 'Add to portfolio') + '">' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="1.9" stroke-linecap="round"/></svg></button>') : '') +
     '<button class="btn btn-ghost" style="width:auto;padding:15px 18px" onclick="compareWith(\'' + esc(m.t) + '\')" aria-label="Compare">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="#B98E43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#C6A15B" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
     '<button class="btn btn-ghost" style="width:auto;padding:15px 18px" onclick="openAlertSheet(\'' + esc(m.t) + '\')" aria-label="New alert">' +
@@ -3855,9 +3891,11 @@ function viewBrief(t) {
   /* actions — one boxed primary, then plain links beneath it */
   var heldPos = positionOf(m.t);
   h += '<button class="btn ' + (starred ? 'btn-ghost' : 'btn-gold') + ' mt2" onclick="toggleWatchUI(\'' + esc(m.t) + '\')">' + (starred ? '★ In watchlist' : '+ Watchlist') + '</button>';
-  h += '<button class="asklink" onclick="openPositionSheet(\'' + esc(m.t) + '\')">' +
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="2" stroke-linecap="round"/></svg>' +
-    (heldPos ? 'Edit holding (' + heldPos.shares + ' sh)' : 'Add to portfolio') + '</button>';
+  if (PORTFOLIO_ENABLED) {
+    h += '<button class="asklink" onclick="openPositionSheet(\'' + esc(m.t) + '\')">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#B98E43" stroke-width="2" stroke-linecap="round"/></svg>' +
+      (heldPos ? 'Edit holding (' + heldPos.shares + ' sh)' : 'Add to portfolio') + '</button>';
+  }
   h += '<button class="asklink" onclick="openChatAbout(\'' + esc(m.t) + '\')">' +
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 017.5 4h9A2.5 2.5 0 0119 6.5v6A2.5 2.5 0 0116.5 15H10l-4.2 3.4V15H7.5A2.5 2.5 0 015 12.5v-6z" stroke="#B98E43" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 9.4h5.6M9.2 12h3.2" stroke="#C6A15B" stroke-width="1.7" stroke-linecap="round"/></svg>' +
     'Ask Stox AI</button>';
@@ -4405,6 +4443,9 @@ function stoxAnswer(question) {
 
   /* --- the user's own portfolio --- */
   if (t(/my portfolio|my holdings|my positions|how am i doing|my stocks|am i (up|down)|my p&l|profit on my/)) {
+    if (!PORTFOLIO_ENABLED) {
+      return { text: '**Portfolio — Coming Soon**\n\nWe\'re building this. Check back soon!', sources: ['Coming soon'], models: [] };
+    }
     var rows = positionRows();
     if (!rows.length) {
       return { text: 'You are not tracking any holdings yet, so there is nothing to analyse.\n\nAdd them on the **Portfolio** tab — ticker, share count and average cost. Once they are in, I can tell you what is working, what the model has turned against, and where your risk is concentrated.', sources: ['Portfolio (empty)'], models: [] };
@@ -4477,7 +4518,7 @@ function stoxAnswer(question) {
   if (t(/where should i (put|invest)|what should i invest|allocate|allocation|diversif|long term|retire|portfolio mix/)) {
     var lead = screenModels('score');
     var pfNote = '';
-    if (S.positions.length) {
+    if (PORTFOLIO_ENABLED && S.positions.length) {
       var tv = portfolioTotals();
       var topW = positionRows().slice().sort(function (a, b) { return b.weight - a.weight; })[0];
       if (topW) pfNote = 'In your own portfolio, **' + topW.t + '** is ' + topW.weight.toFixed(0) + '% of ' + money(tv.value) + ', so concentration is the first thing to check before adding anything new.\n\n';
@@ -4545,7 +4586,8 @@ function viewChat(pending) {
     '</div>';
 
   h += '<div class="qset mt">';
-  var qs = ['How is my portfolio doing?', 'What is in my watchlist?', 'Which stocks are cheapest on valuation?', 'What sectors are working?', 'What are the biggest risks with NVDA?', 'Why is Tesla moving today?'];
+  var qs = ['What is in my watchlist?', 'Which stocks are cheapest on valuation?', 'What sectors are working?', 'What are the biggest risks with NVDA?', 'Why is Tesla moving today?'];
+  if (PORTFOLIO_ENABLED) qs.unshift('How is my portfolio doing?');
   for (var i = 0; i < qs.length; i++) {
     h += '<button class="chip" onclick="askQuick(\'' + esc(qs[i].replace(/'/g, '')) + '\')">' + esc(qs[i]) + '</button>';
   }
@@ -5465,9 +5507,10 @@ function renderTopbar() {
 function renderNav() {
   function tab(v, label, icon) {
     var on = VIEW.v === v || (v === 'home' && (VIEW.v === 'stock' || VIEW.v === 'brief'));
+    var soon = (v === 'portfolio' && !PORTFOLIO_ENABLED) ? '<span class="soon">Soon</span>' : '';
     return '<button class="' + (on ? 'on' : '') + '" onclick="go(\'' + v + '\')">' +
       '<svg width="21" height="21" viewBox="0 0 24 24" fill="none">' + icon + '</svg>' +
-      '<span class="lb">' + label + '</span></button>';
+      '<span class="lb">' + label + '</span>' + soon + '</button>';
   }
   var homeIcon = '<path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>';
   var watchIcon = '<path d="M12 4l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 16.8 7 19.4l1.1-5.6L4 9.9l5.6-.7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>';
@@ -5711,10 +5754,12 @@ function aiContext(question) {
   var named = findModels(question).slice(0, 4).map(function (m) { return aiSnapshot(m); });
   var sent = marketSentiment();
   var pf = [];
-  for (var i = 0; i < S.positions.length; i++) {
-    var mm = modelOf(S.positions[i].t);
-    if (mm) pf.push({ ticker: mm.t, shares: S.positions[i].shares, avgCost: S.positions[i].cost,
-      price: aiRound(mm.price), stance: holdingStance(mm).label, dayPct: aiRound(mm.dayPct) });
+  if (PORTFOLIO_ENABLED) {
+    for (var i = 0; i < S.positions.length; i++) {
+      var mm = modelOf(S.positions[i].t);
+      if (mm) pf.push({ ticker: mm.t, shares: S.positions[i].shares, avgCost: S.positions[i].cost,
+        price: aiRound(mm.price), stance: holdingStance(mm).label, dayPct: aiRound(mm.dayPct) });
+    }
   }
   var tops = [];
   for (var j = 0; j < UNIVERSE.length; j++) { var mo = modelOf(UNIVERSE[j][0]); if (mo) tops.push(mo); }
@@ -5951,10 +5996,12 @@ function applyLiveUpdates() {
   var sent = marketSentiment();
 
   /* the portfolio revalues with every tick — both the full screen and the home card */
-  var pfBody = document.getElementById('pfBody');
-  if (pfBody && pfBody.innerHTML !== undefined) pfBody.innerHTML = portfolioBodyHTML();
-  var pfCard = document.getElementById('pfCard');
-  if (pfCard && pfCard.innerHTML !== undefined) pfCard.innerHTML = portfolioCardBodyHTML();
+  if (PORTFOLIO_ENABLED) {
+    var pfBody = document.getElementById('pfBody');
+    if (pfBody && pfBody.innerHTML !== undefined) pfBody.innerHTML = portfolioBodyHTML();
+    var pfCard = document.getElementById('pfCard');
+    if (pfCard && pfCard.innerHTML !== undefined) pfCard.innerHTML = portfolioCardBodyHTML();
+  }
 
   /* top of the dashboard: the hero pick keeps its identity, its numbers refresh */
   var hero = document.getElementById('heroBoard');

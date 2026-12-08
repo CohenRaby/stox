@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- stox-build: 2026-12-05d -->
+<!-- stox-build: 2026-12-08a -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
@@ -838,12 +838,12 @@ var STOX_KEY = 'stox_state_v1';
                          subscribers can cancel or update their card.
    Never put an API key or secret in this file.
    ============================================================ */
-var API_BASE = '';
+var API_BASE = 'https://stox-api.stox-cohenraby.workers.dev';
 var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
 /* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
-var APP_BUILD = '2026-12-05d';
+var APP_BUILD = '2026-12-08a';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 

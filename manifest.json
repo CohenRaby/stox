@@ -2,7 +2,7 @@
   "name": "Stox",
   "short_name": "Stox",
   "description": "Stock research with AI outlooks and live quotes. Not financial advice.",
-  "start_url": "./?v=20261205d",
+  "start_url": "./?v=20261208a",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -7,17 +7,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- stox-build: 2026-12-08a -->
+<!-- stox-build: 2026-12-18a -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261205d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261218a">
 <title>Stox — See the market differently.</title>
-<link rel="icon" href="icons/favicon.ico?v=20261205d" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261205d">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261205d">
+<link rel="icon" href="icons/favicon.ico?v=20261218a" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261218a">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261218a">
 <style>
 :root{
   --gold:#B98E43;
@@ -360,6 +360,7 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
   width:260px;height:260px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.9),transparent 65%);
 }
+.pro-hero>*,.pw-hero>*{position:relative;z-index:1}
 .pro-price{font-size:52px;font-weight:820;letter-spacing:-.045em;margin:6px 0 0;position:relative}
 .pro-price sup{font-size:20px;font-weight:700;vertical-align:super;letter-spacing:0}
 .pro-price small{font-size:14px;font-weight:650;color:var(--muted);letter-spacing:0}
@@ -843,7 +844,7 @@ var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
 /* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
-var APP_BUILD = '2026-12-08a';
+var APP_BUILD = '2026-12-18a';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -1384,16 +1385,35 @@ function uniRowIndex(t) {
   for (var i = 0; i < UNIVERSE.length; i++) if (UNIVERSE[i][0] === t) return i;
   return -1;
 }
+/* Symbols the user can see right now come first, so the first quote request
+   fills in the featured pick, the Home board and the watchlist straight away. */
 function hotTickers() {
   var out = [], seen = {};
   function add(t) { if (t && !seen[t] && uniRowIndex(t) !== -1) { seen[t] = 1; out.push(t); } }
-  if (typeof VIEW !== 'undefined' && VIEW && VIEW.t) add(VIEW.t);
-  var i;
+  var i, v = (typeof VIEW !== 'undefined' && VIEW) ? VIEW.v : '';
+  if (VIEW && VIEW.t) add(VIEW.t);
+  /* featured top pick of the day (kept for the day once chosen) */
+  if (S.heroTicker) add(S.heroTicker);
+  else if (typeof topPickOfDay === 'function') { try { var tp = topPickOfDay(); if (tp) add(tp.t); } catch (e) { /* ignore */ } }
+  /* prices currently drawn on screen */
+  try {
+    if (typeof document !== 'undefined' && document.querySelectorAll) {
+      var els = document.querySelectorAll('[data-live-price]');
+      for (i = 0; i < els.length; i++) add(els[i].getAttribute('data-live-price'));
+    }
+  } catch (e) { /* ignore */ }
+  if (v === 'home' && typeof dayLeaders === 'function') {
+    try { var dl = dayLeaders(5); for (i = 0; i < dl.length; i++) add(dl[i].t); } catch (e) { /* ignore */ }
+  }
   for (i = 0; i < S.watchlist.length; i++) add(S.watchlist[i]);
   for (i = 0; i < (S.compare || []).length; i++) add(S.compare[i]);
   add(S.lastTicker);
-  if (S.heroTicker) add(S.heroTicker);
   return out;
+}
+/* Ask for fresh quotes for whatever is on screen now (after navigation or entering the app). */
+function refreshVisibleQuotes() {
+  if (!quotesEnabled() || !QUOTES.started || QUOTES.inflight) return;
+  fetchQuotes(QUOTE_CFG.firstBatch);
 }
 function quoteAge(t) { var g = QUOTES.got[t]; return g ? Date.now() - g.at : Infinity; }
 function quoteBad(t) { var g = QUOTES.got[t]; return !!(g && !g.ok && g.fails >= 3 && Date.now() - g.at < QUOTE_CFG.badRetryMs); }
@@ -1630,7 +1650,7 @@ function dayLeaders(n) {
   var sorted = all.slice(0).sort(function (a, b) { return b.dayPct - a.dayPct; });
   var out = [];
   for (var i = 0; i < sorted.length && out.length < n; i++) if (sorted[i].dayPct > 0) out.push(sorted[i]);
-  if (!out.length) best = sorted.slice(0, n);
+  if (!out.length) out = sorted.slice(0, n);
   return out;
 }
 function heroClaim(m) {
@@ -2478,7 +2498,10 @@ function proTeaser(text) {
 function disclaimer() {
   return '<div class="disc">Stox forecasts are AI-generated estimates and probabilities derived from historical price behaviour, ' +
     'volume, sentiment and public news. They are not predictions of certainty, guaranteed outcomes, or financial advice. ' +
-    'Market data in this build is illustrative, and the live feed is a simulation for demonstration — it does not represent a real market.</div>';
+    (quotesLive()
+      ? 'Stock prices are live quotes from Finnhub and may be delayed. '
+      : 'Live prices are unavailable right now, so Stox is showing simulated prices for illustration. ') +
+    'AI outlooks and answers are for educational research only — not financial advice.</div>';
 }
 function outlookCard(m) {
   return '<div class="outlook">' +
@@ -4834,7 +4857,7 @@ function privacySheet() {
   return '<h3>Privacy</h3><p class="sub">Your watchlists, alerts and AI conversations are stored on this device only.</p>' +
     '<div class="card white"><div style="font-size:13px;line-height:1.6;color:var(--ink-2)">Stox does not sell personal data. ' +
     (stripeLinkReady() ? 'Payments are handled by Stripe; Stox never sees your card number. ' : 'The demo checkout does not transmit payment details anywhere. ') +
-    (API_BASE ? 'Questions you ask Stox AI are sent to Google Gemini to generate an answer.' : '') + '</div></div>' +
+    (API_BASE ? 'Questions you ask Stox AI are sent with a summary of relevant app data to the Stox server, which uses Cloudflare Workers AI to generate an answer.' : '') + '</div></div>' +
     '<a class="btn btn-ghost mt" href="privacy.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Read the full Privacy Policy</a>' +
     '<button class="btn btn-gold mt" onclick="closeSheet()">Done</button>';
 }
@@ -4861,6 +4884,7 @@ function enterApp() {
   PW.stage = 'offer';
   VIEW = { v: 'home', t: '' };
   render();
+  refreshVisibleQuotes();
   if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
 }
 function hydratePaywall() {
@@ -5017,6 +5041,7 @@ function go(v, t) {
   if (v === 'stock' && t) { S.lastTicker = t; markViewed(t); }
   save();
   render();
+  refreshVisibleQuotes();
   var sc = document.getElementById('scroll');
   if (sc && sc.scrollTo) sc.scrollTo(0, 0);
   if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
@@ -5121,7 +5146,7 @@ function settingsSheet() {
     '<div style="font-size:12px;color:var(--muted);margin-top:3px">' + S.alerts.filter(function (a) { return a.on; }).length + ' active</div></div>' +
     '<button class="btn xs btn-ghost" onclick="closeSheet();go(\'alerts\')">Manage</button></div>' +
     '</div>' +
-    '<div class="disc">Stox is a research tool. Forecasts are AI-generated estimates and probabilities — not guarantees or financial advice. Market data in this build is illustrative.</div>' +
+    '<div class="disc">Stox is a research tool. Forecasts are AI-generated estimates and probabilities — not guarantees or financial advice. ' + (quotesLive() ? 'Stock prices are live quotes and may be delayed.' : 'Live prices are unavailable right now, so prices shown are simulated.') + '</div>' +
     '<button class="btn btn-ghost mt" onclick="resetApp()">Reset app & onboarding</button>' +
     '<button class="btn btn-gold mt" onclick="closeSheet()">Done</button>';
 }

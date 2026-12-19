@@ -9,10 +9,12 @@
  *   GET  /verify?session_id=cs_...    -> { found, active, status, plan, currentPeriodEnd, cancelAtPeriodEnd }
  *   GET  /verify?ref=<device ref>     -> same, looked up by the Payment Link client_reference_id
  *
- * Secrets (wrangler secret put ...): FINNHUB_API_KEY, GEMINI_API_KEY, STRIPE_WEBHOOK_SECRET
+ * Secrets (wrangler secret put ...): FINNHUB_API_KEY, GEMINI_API_KEY (optional), STRIPE_WEBHOOK_SECRET
+ * AI: /ask uses Gemini when GEMINI_API_KEY is set, otherwise Cloudflare Workers AI (binding AI).
  * Vars (wrangler.toml [vars]):       ALLOWED_ORIGIN, GEMINI_MODEL, QUOTE_TTL_SECONDS, MAX_SYMBOLS, ASK_PER_MINUTE
  * Test-only overrides (local mocks): FINNHUB_BASE_URL, GEMINI_BASE_URL, ALLOW_NO_ORIGIN=true
- * Bindings:                          STOX_KV (KV namespace), ASK_LIMITER + FINNHUB_LIMITER (optional rate limiters)
+ * Bindings:                          AI (Workers AI), STOX_KV (KV namespace), ASK_LIMITER + FINNHUB_LIMITER (optional rate limiters)
+ * Vars (optional):                   WORKERS_AI_MODEL (default @cf/meta/llama-3.3-70b-instruct-fp8-fast)
  */
 
 const DEFAULT_MODEL = 'gemini-4-hydrogen';
@@ -48,11 +50,12 @@ export default {
           ok: true,
           services: {
             quotes: !!env.FINNHUB_API_KEY,
-            ai: !!env.GEMINI_API_KEY,
+            ai: !!env.GEMINI_API_KEY || workersAiReady(env),
             stripeWebhook: !!env.STRIPE_WEBHOOK_SECRET,
             kv: !!env.STOX_KV
           },
-          model: env.GEMINI_MODEL || DEFAULT_MODEL
+          model: env.GEMINI_API_KEY ? (env.GEMINI_MODEL || DEFAULT_MODEL) : (workersAiReady(env) ? workersAiModel(env) : null),
+          aiEngine: env.GEMINI_API_KEY ? 'gemini' : (workersAiReady(env) ? 'cloudflare' : null)
         }, 200, cors);
       }
 
@@ -183,15 +186,30 @@ const SYSTEM_PROMPT = [
   'You are NOT a financial adviser and nothing you say is financial advice. Never tell the user to buy or sell;',
   'explain the data, the reasoning, the risks and what would change the picture. Many users are beginners, possibly teenagers: keep language plain.',
   'You receive a JSON context block from the app with prices, momentum, RSI, volatility, the app\'s own Stox score,',
-  'forecast ranges, scenario targets, trade-plan levels, market breadth, the user\'s portfolio and the leaderboard.',
+  'forecast ranges, scenario targets, trade-plan levels, market breadth, the user\'s watchlist and the leaderboard.',
   'Ground your answer in those numbers and cite them. The Stox score, outlooks, forecasts and scenarios are the app\'s',
   'model estimates, not facts; say so when you use them. If the context says prices are simulated, say the figures are illustrative.',
   'If the question is about something not in the context, answer from general knowledge and say your knowledge may be out of date.',
-  'Keep answers under about 220 words, use short paragraphs or a few bullet points, and end with one line reminding the user this is not financial advice.'
+  'Keep answers under about 220 words, use short paragraphs or a few bullet points, and end with one line reminding the user this is not financial advice.',
+  'Formatting: plain text only. You may use **bold** for a few key numbers and lines starting with "- " for bullets.',
+  'Do not use headings (#), tables, code blocks, links or other markdown.'
 ].join(' ');
 
+function workersAiReady(env) { return !!(env.AI && typeof env.AI.run === 'function'); }
+function workersAiModel(env) { return env.WORKERS_AI_MODEL || CF_AI_MODEL; }
+
+function askSources(body, label) {
+  const sources = [label, 'Stox app data'];
+  const ctx = (body && body.context) || {};
+  if (ctx.namedStocks && ctx.namedStocks.length) {
+    sources.push(ctx.namedStocks.map(s => s && s.ticker).filter(Boolean).slice(0, 4).join(', ') + ' metrics');
+  }
+  return sources;
+}
+
 async function ask(request, env, cors) {
-  if (!env.GEMINI_API_KEY) return json({ error: 'ai_not_configured' }, 503, cors);
+  const useGemini = !!env.GEMINI_API_KEY;
+  if (!useGemini && !workersAiReady(env)) return json({ error: 'ai_not_configured' }, 503, cors);
 
   const ip = clientIp(request);
   const perMin = clampInt(env.ASK_PER_MINUTE, 6, 1, 60);
@@ -209,6 +227,7 @@ async function ask(request, env, cors) {
   if (context.length > 24000) context = context.slice(0, 24000) + '…(truncated)';
 
   const prompt = 'App context (JSON):\n' + context + '\n\nUser question:\n' + question;
+  if (!useGemini) return await askWorkersAi(env, cors, body, prompt);
   const model = env.GEMINI_MODEL || DEFAULT_MODEL;
   const payload = {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
@@ -233,12 +252,59 @@ async function ask(request, env, cors) {
   const answer = parts.filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text).join('').trim();
   if (!answer) return json({ error: 'ai_empty', finishReason: cand && cand.finishReason }, 502, cors);
 
-  const sources = ['Google Gemini (' + model + ')', 'Stox app data'];
-  const ctx = body.context || {};
-  if (ctx.namedStocks && ctx.namedStocks.length) {
-    sources.push(ctx.namedStocks.map(s => s && s.ticker).filter(Boolean).slice(0, 4).join(', ') + ' metrics');
+  return json({ answer, sources: askSources(body, 'Google Gemini (' + model + ')'), engine: 'gemini' }, 200, cors);
+}
+
+/* Cloudflare Workers AI. Returns the same { answer, sources, engine } shape as Gemini. */
+const CF_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const CF_AI_BACKUP_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
+
+function cfAnswerText(out) {
+  if (!out) return '';
+  if (typeof out === 'string') return out.trim();
+  if (typeof out.response === 'string') return out.response.trim();
+  const choice = out.choices && out.choices[0];
+  if (choice && choice.message && typeof choice.message.content === 'string') return choice.message.content.trim();
+  return '';
+}
+
+async function runWorkersAi(env, model, prompt) {
+  return await env.AI.run(model, {
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: prompt }
+    ],
+    temperature: 0.4,
+    max_tokens: 700
+  });
+}
+
+async function askWorkersAi(env, cors, body, prompt) {
+  const primary = workersAiModel(env);
+  let model = primary;
+  let out;
+  try {
+    out = await runWorkersAi(env, primary, prompt);
+  } catch (e) {
+    const msg = String((e && e.message) || e);
+    console.error('workers-ai', primary, msg.slice(0, 300));
+    if (/neuron|allocation|quota|429|4006|3036/i.test(msg)) return json({ error: 'ai_busy' }, 503, cors);
+    /* primary model unavailable: try the smaller backup once */
+    if (primary !== CF_AI_BACKUP_MODEL) {
+      try { model = CF_AI_BACKUP_MODEL; out = await runWorkersAi(env, model, prompt); }
+      catch (e2) {
+        const m2 = String((e2 && e2.message) || e2);
+        console.error('workers-ai', model, m2.slice(0, 300));
+        if (/neuron|allocation|quota|429|4006|3036/i.test(m2)) return json({ error: 'ai_busy' }, 503, cors);
+        return json({ error: 'ai_upstream_error' }, 502, cors);
+      }
+    } else {
+      return json({ error: 'ai_upstream_error' }, 502, cors);
+    }
   }
-  return json({ answer, sources, engine: 'gemini' }, 200, cors);
+  const answer = cfAnswerText(out);
+  if (!answer) return json({ error: 'ai_empty' }, 502, cors);
+  return json({ answer, sources: askSources(body, 'Cloudflare Workers AI'), engine: 'cloudflare', model }, 200, cors);
 }
 function callGemini(model, payload, env) {
   return fetch((env.GEMINI_BASE_URL || GEMINI_BASE) + encodeURIComponent(model) + ':generateContent', {

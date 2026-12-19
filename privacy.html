@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Privacy Policy — Stox</title>
-<link rel="icon" href="icons/favicon.ico?v=20261205d" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261205d">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261205d">
+<link rel="icon" href="icons/favicon.ico?v=20261218a" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261218a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261218a">
 <style>
 :root{--gold:#B98E43;--gold-2:#C6A15B;--gold-4:#F3E7CE;--ink:#1C1C1E;--ink-2:#3A3A3C;--muted:#7A7880;--line:#ECEAE6;--card:#FAF9F7;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Segoe UI,Roboto,sans-serif}
@@ -29,7 +29,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 <main>
-<a class="brand" href="./"><img src="icons/wordmark.png?v=20261205d" alt="Stox"></a>
+<a class="brand" href="./"><img src="icons/wordmark.png?v=20261218a" alt="Stox"></a>
 <h1>Privacy Policy</h1>
 <p class="date">Last updated: November 27, 2026</p>
 <!-- TODO (owner): add a contact email for privacy questions and data requests, e.g. a "Contact" section with a mailto: link. -->
@@ -42,7 +42,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 <p>To show prices, the app asks the Stox server for quotes on ticker symbols, for example “AAPL”. The server gets them from Finnhub. These requests contain ticker symbols only, not your holdings or personal details.</p>
 
 <h2>Stox AI chat</h2>
-<p>When you ask Stox AI a question, your question is sent with a summary of relevant app data (for example the stocks you mentioned, market figures) to Google Gemini, which writes the answer. Google processes this under its own terms, and on the free tier Google may use it to improve its products. Please do not type personal information such as your name, address or account numbers into the chat. The Stox server does not store your questions.</p>
+<p>When you ask Stox AI a question, your question is sent with a summary of relevant app data (for example the stocks you mentioned, market figures) to Cloudflare Workers AI, which writes the answer. Cloudflare processes this to return the answer. Please do not type personal information such as your name, address or account numbers into the chat. The Stox server does not store your questions.</p>
 
 <h2>Payments</h2>
 <p>Stox Pro payments are handled by Stripe on Stripe’s secure checkout page. Stox never sees or stores your card number. Stripe shares with us only what we need to confirm a subscription, such as the checkout session, subscription status, plan and renewal date. Stripe’s privacy policy explains how Stripe handles your information.</p>

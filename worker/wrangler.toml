@@ -2,11 +2,12 @@
 name = "stox-api"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+account_id = "10d745c864d84ec0cb4b00a3b1f78614"
 
 [vars]
 # The site(s) allowed to call this Worker, comma-separated, no trailing slash.
 # Example: "https://YOUR-GITHUB-USERNAME.github.io"
-ALLOWED_ORIGIN = "https://YOUR-GITHUB-USERNAME.github.io"
+ALLOWED_ORIGIN = "https://cohenraby.github.io"
 GEMINI_MODEL = "gemini-4-hydrogen"
 QUOTE_TTL_SECONDS = "45"
 MAX_SYMBOLS = "15"
@@ -16,7 +17,7 @@ ASK_PER_MINUTE = "6"
 # Create it with:  npx wrangler kv namespace create STOX_KV   and paste the id below.
 [[kv_namespaces]]
 binding = "STOX_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "d9bb2bac233c46f699ab833cfa84e0e8"
 
 # Per-IP limit for /ask (per Cloudflare location, approximate).
 [[ratelimits]]
@@ -34,7 +35,11 @@ namespace_id = "1002"
   limit = 50
   period = 60
 
+# Cloudflare Workers AI — powers /ask when no GEMINI_API_KEY secret is set.
+[ai]
+binding = "AI"
+
 # Secrets are NOT stored here. Set them with:
 #   npx wrangler secret put FINNHUB_API_KEY
-#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put GEMINI_API_KEY   (optional: switches /ask from Workers AI to Gemini)
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET

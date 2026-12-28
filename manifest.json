@@ -2,15 +2,15 @@
   "name": "Stox",
   "short_name": "Stox",
   "description": "Stock research with AI outlooks and live quotes. Not financial advice.",
-  "start_url": "./?v=20261218a",
+  "start_url": "./?v=20261228a",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
   "icons": [
-    { "src": "icons/icon-192.png?v=20261218a", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png?v=20261218a", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png?v=20261218a", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png?v=20261228a", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png?v=20261228a", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png?v=20261228a", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

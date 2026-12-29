@@ -7,17 +7,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- stox-build: 2026-12-28a -->
+<!-- stox-build: 2026-12-29a -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261228a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261229a">
 <title>Stox — See the market differently.</title>
-<link rel="icon" href="icons/favicon.ico?v=20261228a" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261228a">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261228a">
+<link rel="icon" href="icons/favicon.ico?v=20261229a" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261229a">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261229a">
 <style>
 :root{
   --gold:#B98E43;
@@ -844,7 +844,7 @@ var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
 /* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
-var APP_BUILD = '2026-12-28a';
+var APP_BUILD = '2026-12-29a';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -4172,16 +4172,38 @@ function stripeCheckoutUrl() {
   var ref = 'stox_' + planKey(PW.plan) + '_' + deviceRef();
   return base + (base.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref);
 }
+/* noopener makes window.open return null even when a new tab opens.
+   Open a blank tab first so we can tell whether the browser blocked it. */
+function openStripeTab(target) {
+  var opened = null;
+  try {
+    opened = window.open('', '_blank');
+  } catch (e) { opened = null; }
+  if (opened) {
+    try {
+      opened.opener = null;
+      var d = opened.document;
+      d.open();
+      d.write('<!doctype html><html><head><meta name="referrer" content="no-referrer"></head><body></body></html>');
+      d.close();
+      var link = d.createElement('a');
+      link.href = target;
+      link.rel = 'noreferrer';
+      d.body.appendChild(link);
+      link.click();
+      return;
+    } catch (e2) {
+      try { opened.close(); } catch (e3) {}
+    }
+  }
+  try { window.location.href = target; } catch (e4) {}
+}
 function openStripeLink() {
   if (!stripeLinkReady()) return;
   var target = stripeCheckoutUrl();
   S.stripePendingPlan = planKey(PW.plan);
   save();
-  var opened = null;
-  try { opened = window.open(target, '_blank', 'noopener,noreferrer'); } catch (e) { opened = null; }
-  if (!opened) {
-    try { window.location.href = target; } catch (e2) {}
-  }
+  openStripeTab(target);
   PW.stripeOpened = true;
   openSheet(checkoutSheet());
 }
@@ -4290,9 +4312,7 @@ function handleStripeReturn() {
 function stripePortalReady() { return isStripeUrl(STRIPE_PORTAL_LINK); }
 function openStripePortal() {
   if (!stripePortalReady()) return;
-  var opened = null;
-  try { opened = window.open(STRIPE_PORTAL_LINK, '_blank', 'noopener,noreferrer'); } catch (e) { opened = null; }
-  if (!opened) { try { window.location.href = STRIPE_PORTAL_LINK; } catch (e2) {} }
+  openStripeTab(STRIPE_PORTAL_LINK);
 }
 function stripeManageSheet() {
   return '<h3>Manage your subscription</h3><p class="sub">Your Stox Pro subscription is billed by Stripe, so cancelling or changing your card happens on Stripe\'s secure page.</p>' +

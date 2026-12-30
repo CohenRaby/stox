@@ -7,17 +7,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- stox-build: 2026-12-29b -->
+<!-- stox-build: 2026-12-30a -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261229b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261230a">
 <title>Stox — See the market differently.</title>
-<link rel="icon" href="icons/favicon.ico?v=20261229b" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261229b">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261229b">
+<link rel="icon" href="icons/favicon.ico?v=20261230a" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261230a">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261230a">
 <style>
 :root{
   --gold:#B98E43;
@@ -844,7 +844,7 @@ var STRIPE_PAYMENT_LINK = '';
 var STRIPE_PAYMENT_LINK_ANNUAL = '';
 var STRIPE_PORTAL_LINK = '';
 /* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
-var APP_BUILD = '2026-12-29b';
+var APP_BUILD = '2026-12-30a';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -2712,12 +2712,52 @@ function sellRule(m) {
   return 'Hold discipline: trim into strength above ' + money(m.target) + ', and cut if price closes below ' + money(m.stop) + '. A weekly close back under the 50-day average (' + money(m.ma50) + ') weakens the case for holding.';
 }
 
+/* Regular US stock market hours, in New York time regardless of the visitor's time zone.
+   NYSE holidays and early closes: https://www.nyse.com/markets/hours-calendars */
+var MARKET_HOLIDAYS = {
+  '2027-01-01':1, '2027-01-18':1, '2027-02-15':1, '2027-03-26':1, '2027-05-31':1,
+  '2027-06-18':1, '2027-07-05':1, '2027-09-06':1, '2027-11-25':1, '2027-12-24':1,
+  '2028-01-17':1, '2028-02-21':1, '2028-04-14':1, '2028-05-29':1, '2028-06-19':1,
+  '2028-07-04':1, '2028-09-04':1, '2028-11-23':1, '2028-12-25':1,
+  '2029-01-01':1, '2029-01-15':1, '2029-02-19':1, '2029-03-30':1, '2029-05-28':1,
+  '2029-06-19':1, '2029-07-04':1, '2029-09-03':1, '2029-11-22':1, '2029-12-25':1
+};
+var MARKET_EARLY_CLOSES = {
+  '2027-11-26':1, '2028-07-03':1, '2028-11-24':1,
+  '2029-07-03':1, '2029-11-23':1, '2029-12-24':1
+};
+function marketSession(date) {
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit',
+      weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+    }).formatToParts(date);
+    var p = {};
+    parts.forEach(function (part) { p[part.type] = part.value; });
+    var day = p.year + '-' + p.month + '-' + p.day;
+    if (p.weekday === 'Sat' || p.weekday === 'Sun' || MARKET_HOLIDAYS[day]) return 'Market closed';
+    var minutes = (Number(p.hour) % 24) * 60 + Number(p.minute);
+    var close = MARKET_EARLY_CLOSES[day] ? 13 * 60 : 16 * 60;
+    if (minutes >= 9 * 60 + 30 && minutes < close) return 'Market open';
+    return minutes >= close ? 'After hours' : 'Market closed';
+  } catch (e) {
+    return 'Market status unavailable';
+  }
+}
+function refreshMarketSession() {
+  if (typeof document === 'undefined') return;
+  var els = document.querySelectorAll('[data-market-session]');
+  for (var i = 0; i < els.length; i++) els[i].textContent = marketSession(new Date());
+}
+if (typeof window !== 'undefined' && window.setInterval && typeof document !== 'undefined') {
+  window.setInterval(refreshMarketSession, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshMarketSession(); });
+}
 function viewStock(t) {
   var m = modelOf(t);
   if (!m) return emptyBox('Stock not found', 'That ticker is not in the Stox universe yet.', 'Back to home', 'go(\'home\')');
   var watch = inWatch(m.t);
-  var hourly = new Date().getHours();
-  var session = hourly >= 9 && hourly < 16 ? 'Market open' : 'After hours';
+  var session = marketSession(new Date());
   var h = '';
   h += '<div class="screen" id="stockView" data-ticker="' + esc(m.t) + '">';
   h += '<div class="row" style="gap:12px;margin-top:16px">' +
@@ -2734,7 +2774,7 @@ function viewStock(t) {
     '<div class="' + deltaClass(m.dayPct) + '" data-live-chg2="' + esc(m.t) + '" style="font-size:14px;font-weight:720;margin-top:6px">' + deltaStr(m.dayPct) + ' today</div>' +
     '</div><div style="text-align:right">' +
     '<span class="pill plain">' + esc(m.sector) + '</span>' +
-    '<div style="font-size:11px;color:var(--muted);margin-top:7px">' + esc(session) + ' · ' + m.vol.toFixed(1) + 'M sh</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin-top:7px"><span data-market-session>' + esc(session) + '</span> · ' + m.vol.toFixed(1) + 'M sh</div>' +
     '<div class="live-note" data-live-stamp>' + esc(liveStamp()) + '</div>' +
     '</div></div>';
 

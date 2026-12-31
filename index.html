@@ -7,17 +7,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- stox-build: 2026-12-30a -->
+<!-- stox-build: 2026-12-31a -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stox">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261230a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261231a">
 <title>Stox — See the market differently.</title>
-<link rel="icon" href="icons/favicon.ico?v=20261230a" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261230a">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261230a">
+<link rel="icon" href="icons/favicon.ico?v=20261231a" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261231a">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261231a">
 <style>
 :root{
   --gold:#B98E43;
@@ -840,11 +840,11 @@ var STOX_KEY = 'stox_state_v1';
    Never put an API key or secret in this file.
    ============================================================ */
 var API_BASE = 'https://stox-api.stox-cohenraby.workers.dev';
-var STRIPE_PAYMENT_LINK = '';
-var STRIPE_PAYMENT_LINK_ANNUAL = '';
+var STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/5kQdRbcsgdk2bfw0khcAo00';
+var STRIPE_PAYMENT_LINK_ANNUAL = 'https://buy.stripe.com/9B614pdwk4Nw4R8c2ZcAo01';
 var STRIPE_PORTAL_LINK = '';
 /* Bump this when shipping a visible change so we can confirm GitHub Pages is serving the new file. */
-var APP_BUILD = '2026-12-30a';
+var APP_BUILD = '2026-12-31a';
 
 function apiUrl(path) { return String(API_BASE || '').replace(/\/+$/, '') + path; }
 
@@ -4190,6 +4190,11 @@ function stripeLinkFor(plan) {
   if (plan === 'annual' && isStripeUrl(STRIPE_PAYMENT_LINK_ANNUAL)) return STRIPE_PAYMENT_LINK_ANNUAL;
   return STRIPE_PAYMENT_LINK;
 }
+/* True when a real Stripe Payment Link is configured. The live links have no free trial,
+   so the trial offer is hidden and checkout goes straight to a paid subscription. */
+function stripeConfigured() {
+  return isStripeUrl(STRIPE_PAYMENT_LINK) || isStripeUrl(STRIPE_PAYMENT_LINK_ANNUAL);
+}
 function stripeLinkReady() {
   return isStripeUrl(stripeLinkFor(PW.plan));
 }
@@ -4633,12 +4638,14 @@ function viewPaywall() {
     '<div style="display:flex;justify-content:center;position:relative">' + logoMark(56) + '</div>' +
     '<div style="font-size:12px;font-weight:820;letter-spacing:.28em;color:#8A6A25;margin-top:13px;position:relative">STOX PRO</div>' +
       '<div class="pw-price">' + p.price + '<small>/' + (PW.plan === 'annual' ? 'year' : 'month') + '</small></div>' +
-    (ended
+    (stripeConfigured()
+      ? '<div style="font-size:12.5px;color:#8A6A25;margin-top:9px;position:relative;line-height:1.5">Your watchlist is ready. Unlock the full AI engine<br>for ' + p.price + '/' + (PW.plan === 'annual' ? 'year' : 'month') + '.</div>'
+      : ended
       ? '<div style="font-size:12.5px;color:#8A6A25;margin-top:9px;position:relative;line-height:1.5">' + (hasMethodOnFile() ? 'Your free trial ended. We will bill ' + esc(cardLabel()) + ' to keep Pro active.' : 'Your free trial ended. Subscribe to keep your AI coverage.') + '</div>'
       : '<div style="font-size:12.5px;color:#8A6A25;margin-top:9px;position:relative;line-height:1.5">Your watchlist is ready. Try the full AI engine<br>free for 3 days, then ' + p.price + '/' + (PW.plan === 'annual' ? 'year' : 'month') + '.</div>') +
     '</div>';
 
-  if (canTrial && !ended) {
+  if (canTrial && !ended && !stripeConfigured()) {
     h += '<div class="trialstrip" onclick="openCheckout(\'trial\')">' +
       '<div class="ts-1">3-DAY FREE TRIAL</div>' +
       '<div class="ts-2">Full Stox Pro access today · no charge until ' + fmtDate(clockNow() + TRIAL_DAYS * 86400000) + '</div>' +
@@ -4679,7 +4686,10 @@ function viewPaywall() {
   /* sticky CTA — free trial first, subscribe second */
   var per = PW.plan === 'annual' ? '/year' : '/month';
   h += '<div class="pw-sticky">';
-  if (canTrial && !ended) {
+  if (stripeConfigured()) {
+    h += '<button class="btn btn-gold" onclick="openCheckout(\'subscribe\')">Subscribe — ' + p.price + per + '</button>' +
+      '<div class="trial-note">Secure checkout with Stripe · cancel any time</div>';
+  } else if (canTrial && !ended) {
     h += '<button class="btn btn-gold" onclick="openCheckout(\'trial\')">Start my 3-day free trial</button>' +
       '<div class="trial-note">No charge today · then ' + p.price + per + ' · cancel any time</div>' +
       '<button class="btn btn-ghost" style="margin-top:10px" onclick="openCheckout(\'subscribe\')">Subscribe now instead — ' + p.price + per + '</button>';
@@ -4716,7 +4726,7 @@ function selectPlan(k) {
   render();
 }
 function openCheckout(mode) {
-  PW.mode = mode === 'subscribe' ? 'subscribe' : 'trial';
+  PW.mode = (mode === 'subscribe' || stripeConfigured()) ? 'subscribe' : 'trial';
   PW.error = '';
   openSheet(checkoutSheet());
 }
@@ -4786,7 +4796,7 @@ function checkoutSheet() {
   return h;
 }
 function demoClockRow() {
-  if (!trialActive()) return '';
+  if (!trialActive() || stripeConfigured()) return '';
   return '<div class="democlock">' +
     '<div class="between" style="gap:10px"><div><div class="dc-1">Demo clock</div>' +
     '<div class="dc-2">Trial ends in ' + esc(trialLeft()) + ' — jump forward to see the charge land.</div></div></div>' +
